@@ -1,4 +1,3 @@
-import pickle
 from collections import UserDict
 from datetime import datetime, timedelta
 
@@ -39,14 +38,3 @@ class AddressBook(UserDict):
 
         return upcoming
 
-    def save(self, filename="addressbook.pkl"):
-        with open(filename, "wb") as f:
-            pickle.dump(self, f)
-
-    @classmethod
-    def load(cls, filename="addressbook.pkl"):
-        try:
-            with open(filename, "rb") as f:
-                return pickle.load(f)
-        except FileNotFoundError:
-            return cls()
